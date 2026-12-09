@@ -1,0 +1,72 @@
+Marker Snake
+Implementation guide for the 2024 FYP specification
+
+Reference report
+----------------
+Snake Game Control Using Computer Vision
+University of Sahiwal, BS (Computer Science), session 2020-24
+FYP-Report-Husnain-BSCSM2-20-31.docx.pdf
+
+Report-to-code guide
+--------------------
+The FYP objective is to steer Snake in four directions by moving a green
+object in front of a webcam.
+
+1. Webcam and preprocessing (pages 14-15, 17 and 21)
+   vision.py handles capture and frame processing on a worker thread.
+   It mirrors the camera image, resizes it with imutils, smooths it with an
+   11 x 11 Gaussian filter, applies HSV bounds (29, 86, 6) to (64, 255, 255),
+   then erodes and dilates the mask twice each.
+
+2. Marker tracking and direction (pages 18 and 21-22)
+   vision.py selects the largest contour and calculates its centroid and
+   enclosing circle. A deque holds up to 20 recent positions. A change
+   exceeding 50 pixels on the dominant axis yields North, South, East or West.
+
+3. Game integration and appearance (pages 14-15, 22-23, 27-28 and 37)
+   main.py opens the Pygame game window and a separate OpenCV window with the
+   tracked marker, movement trail and direction. PyAutoGUI sends the arrow
+   associated with each direction. game.py handles movement, scoring,
+   growth and collisions. The board follows page 37's black grid, green
+   body, yellow head and red food.
+
+Implementation choices
+----------------------
+Page 17 specifies a 600 x 600 frame and page 21 specifies a 600-pixel resize
+width. The program fits the source within 600 pixels and pads it to
+600 x 600 to preserve proportions. It compares the newest position with
+the point ten samples earlier and clears its history when the marker is
+lost. The player clicks the game window to focus it. PyAutoGUI sends keys
+only while that window has focus and a round is running.
+
+Run on Windows
+--------------
+Double-click Play Marker Snake.cmd to use the supplied Python 3.6.6 installation
+and project packages. Click Play or press Enter in the game window. Hold a
+green object in view and move it up, down, left or right. Keep the game
+window focused for camera steering. Arrow keys or WASD also steer, Space
+pauses, C toggles the camera, and Esc exits from the game window. Q closes
+the camera window.
+
+To run this folder independently, install its listed dependencies in a
+Python 3.6 environment and run `python main.py` from this directory. Use
+`python main.py --keyboard` to start with the camera off.
+
+Follow-up verification
+-----------------------------
+Synthetic frames verified all four directions, the threshold boundary,
+stationary input, loss of the marker, and the arrow-key mapping with a
+simulated key sender. The separate Pygame and OpenCV windows were also
+verified on the Windows desktop while the webcam was live.
+
+Provenance and dates
+--------------------
+The FYP report belongs to the 2020-24 degree session. The historical
+implementation described there was based on Mohit Singh's
+Gesture-Controlled-Snake-Game. The source licence and provenance review are
+available in the parent project directory.
+https://github.com/msindev/Gesture-Controlled-Snake-Game
+
+OpenAI Codex generated and tested the software in this folder in December
+2026 as a follow-up to the 2024 FYP specification. This software imports
+its own application modules and uses the dependencies in requirements.txt.
