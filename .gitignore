@@ -5,3 +5,9 @@ myvenv/
 venv/
 /FYP-Follow-Up/
 /Thesis/
+/docs/SNAKE-GAME-CONTROL-USING-COMPUTER-VISION-Supplement.pdf
+/runs/
+/reports/
+/models/*.task
+/.visionsnake/
+.pytest_cache/
